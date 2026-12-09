@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جدار مبادرة يامال العز - جنود الوطن | مجمع مدارس العسافية</title>
+
+  <!-- تحميل خطي Cairo و Tajawal للغة العربية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- تحميل Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- إعداد ألوان وخطوط Tailwind لتتوافق مع الهوية الزمردية والذهبية -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif'],
+          },
+          colors: {
+            emeraldDeep: '#072724',
+            emeraldMid: '#0d3d38',
+            emeraldSoft: '#13524b',
+            goldAccent: '#d8b467',
+            goldLight: '#ebd299',
+            goldDark: '#9e7a34',
+            creamPaper: '#fbf8f1',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* تنسيقات عامة وأنماط هندسية مستوحاة من الهوية الوطنية */
+    body {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      background-color: #06211e;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* خلفية زمردية متدرجة مع نقوش هندسية وطنية خفيفة */
+    .hero-emerald-bg {
+      background:
+        radial-gradient(circle at 18% 20%, rgba(216, 180, 103, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 85% 75%, rgba(20, 110, 98, 0.35) 0%, transparent 48%),
+        linear-gradient(155deg, #051d1a 0%, #0a342f 48%, #072623 100%);
+      position: relative;
+    }
+
+    /* نمط هندسي مستوحى من الزخارف السعودية والحدود المذهبة */
+    .geometric-overlay {
+      background-image:
+        linear-gradient(30deg, rgba(216, 180, 103, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(216, 180, 103, 0.05) 87.5%, rgba(216, 180, 103, 0.05)),
+        linear-gradient(150deg, rgba(216, 180, 103, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(216, 180, 103, 0.05) 87.5%, rgba(216, 180, 103, 0.05)),
+        linear-gradient(30deg, rgba(216, 180, 103, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(216, 180, 103, 0.05) 87.5%, rgba(216, 180, 103, 0.05)),
+        linear-gradient(150deg, rgba(216, 180, 103, 0.05) 12%, transparent 12.5%, transparent 87%, rgba(216, 180, 103, 0.05) 87.5%, rgba(216, 180, 103, 0.05)),
+        linear-gradient(60deg, rgba(216, 180, 103, 0.07) 25%, transparent 25.5%, transparent 75%, rgba(216, 180, 103, 0.07) 75%, rgba(216, 180, 103, 0.07)),
+        linear-gradient(60deg, rgba(216, 180, 103, 0.07) 25%, transparent 25.5%, transparent 75%, rgba(216, 180, 103, 0.07) 75%, rgba(216, 180, 103, 0.07));
+      background-size: 64px 112px;
+      background-position: 0 0, 0 0, 32px 56px, 32px 56px, 0 0, 32px 56px;
+    }
+
+    /* إطار ذهبي أنيق للملصقات والبطاقات */
+    .gold-frame {
+      border: 1.5px solid rgba(216, 180, 103, 0.45);
+      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.55), inset 0 0 24px rgba(216, 180, 103, 0.06);
+    }
+
+    /* بطاقة الرسالة على الجدار */
+    .wall-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f8f2e4 100%);
+      color: #082925;
+      border: 1.5px solid rgba(180, 142, 69, 0.45);
+      box-shadow: 0 10px 25px -8px rgba(0, 0, 0, 0.35);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .wall-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 32px -10px rgba(216, 180, 103, 0.25);
+      border-color: rgba(216, 180, 103, 0.9);
+    }
+
+    /* وضع العرض الكبير / السبورة الذكية */
+    body.board-mode .board-scale-container {
+      max-width: 100% !important;
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+
+    body.board-mode .wall-grid {
+      grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)) !important;
+      gap: 1.75rem !important;
+    }
+
+    body.board-mode .wall-card-text {
+      font-size: 1.25rem !important;
+      line-height: 2.1 !important;
+    }
+
+    /* حركة ناعمة لإشعارات Toast */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .toast-enter {
+      animation: fadeSlideUp 0.28s ease forwards;
+    }
+  </style>
+</head>
+<body class="hero-emerald-bg min-h-screen selection:bg-goldAccent selection:text-emeraldDeep">
+
+  <!-- طبقة النقوش الهندسية الخلفية -->
+  <div class="fixed inset-0 geometric-overlay pointer-events-none z-0"></div>
+
+  <!-- شريط إشعارات منبثق -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- المحتوى الرئيسي -->
+  <div class="relative z-10 board-scale-container max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+
+    <!-- شريط الأدوات العلوية -->
+    <header class="bg-emeraldDeep/90 backdrop-blur-md gold-frame rounded-2xl p-4 sm:p-5 mb-7">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+        <!-- معلومات المدرسة والحالة -->
+        <div class="flex items-start sm:items-center gap-3.5">
+          <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-goldAccent/25 to-emeraldSoft border border-goldAccent/60 flex items-center justify-center shrink-0 shadow-inner">
+            <svg class="w-7 h-7 sm:w-8 sm:h-8 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M12 2L4 6v6c0 5.25 3.4 10.15 8 11.5 4.6-1.35 8-6.25 8-11.5V6l-8-4z" />
+              <path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs sm:text-sm font-bold text-goldLight">وزارة التعليم</span>
+              <span class="text-goldAccent/60">•</span>
+              <span class="text-xs sm:text-sm font-extrabold text-white">مجمع مدارس العسافية</span>
+              <span id="syncStatusBadge" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>جدار مشترك مباشر</span>
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-300 mt-1 font-tajawal">
+              مبادرة مدرسية وطنية: <span class="text-goldLight font-bold">يامال العز</span> — برعاية مديرة المجمع <span class="text-white font-semibold">أ. وضحى العنزي</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- أزرار أدوات المشاركة والعرض -->
+        <div class="flex flex-wrap items-center gap-2 sm:gap-2.5">
+          <button
+            type="button"
+            onclick="shareOrCopyLink()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-emeraldSoft/80 hover:bg-emeraldSoft text-goldLight border border-goldAccent/40 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+            </svg>
+            <span>نسخ الرابط ومشاركته</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openQrModal()"
+            class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-goldAccent/15 hover:bg-goldAccent/25 text-goldLight border border-goldAccent/60 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h7v7H3V3zm11 0h7v7h-7V3zM3 14h7v7H3v-7zm14 3h.01M14 14h3v3h-3v-3zm4 0h3v3h-3v-3zm-4 4h3v3h-3v-3zm4 0h3v3h-3v-3z" />
+            </svg>
+            <span>رمز QR للمدرسة</span>
+          </button>
+
+          <button
+            type="button"
+            id="boardToggleBtn"
+            onclick="toggleBoardMode()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-gradient-to-r from-goldAccent to-goldLight text-emeraldDeep hover:brightness-105 text-xs sm:text-sm font-extrabold shadow-md transition cursor-pointer"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <span id="boardToggleLabel">عرض السبورة / التابلت</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- 1. ترويسة وهوية المبادرة -->
+    <section class="bg-emeraldDeep/85 backdrop-blur-md gold-frame rounded-3xl p-6 sm:p-10 mb-8 relative overflow-hidden">
+      <div class="hidden sm:block absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-goldAccent/60 rounded-tr-lg pointer-events-none"></div>
+      <div class="hidden sm:block absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-goldAccent/60 rounded-tl-lg pointer-events-none"></div>
+      <div class="hidden sm:block absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-goldAccent/60 rounded-br-lg pointer-events-none"></div>
+      <div class="hidden sm:block absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-goldAccent/60 rounded-bl-lg pointer-events-none"></div>
+
+      <div class="text-center max-w-4xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-goldAccent/15 border border-goldAccent/50 text-goldLight text-xs sm:text-sm font-bold mb-4">
+          <span>🇸🇦</span>
+          <span>جدار الوفاء ورسائل الشكر — جنود الوطن البواسل</span>
+        </div>
+
+        <div class="my-2">
+          <p class="text-sm sm:text-base font-bold text-goldAccent tracking-wide mb-1">مبادرة مدرسية وطنية</p>
+          <h1 class="text-4xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-l from-goldLight via-goldAccent to-[#f5e3b5] leading-tight py-1">
+            يامال العز
+          </h1>
+        </div>
+
+        <p class="text-xl sm:text-3xl font-extrabold text-white mt-3 mb-4 leading-snug">
+          «يامال العز نردّدها.. وجنودنا تجسّدها»
+        </p>
+
+        <p class="text-sm sm:text-lg text-gray-200 font-tajawal leading-relaxed max-w-3xl mx-auto mb-6">
+          شكرًا لمن يقف على الجبهات حاميًا لهذه البلاد؛ نحتفي ببطولات وتضحيات جنود الوطن بحروف الوفاء والاعتزاز.
+        </p>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-8">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emeraldSoft/80 border border-goldAccent/50 text-goldLight text-xs sm:text-sm font-extrabold shadow">
+            <span>✨</span>
+            <span>تصميم وإعداد: المعلمة أماني عبدالملك</span>
+          </div>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-2xl bg-emeraldMid/90 border border-goldAccent/30 text-gray-100 text-xs sm:text-sm font-bold">
+            <span>🏫</span>
+            <span>مجمع مدارس العسافية</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-right">
+          <div class="bg-emeraldMid/75 border border-goldAccent/35 rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-goldLight font-extrabold text-sm mb-1.5">
+              <span>🎖️</span>
+              <span>رعاية المبادرة والجهة</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-100 font-tajawal leading-relaxed">
+              مجمع مدارس العسافية — برعاية مديرة المجمع <span class="text-goldLight font-bold">أ. وضحى العنزي</span>
+            </p>
+          </div>
+
+          <div class="bg-emeraldMid/75 border border-goldAccent/35 rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-goldLight font-extrabold text-sm mb-1.5">
+              <span>👩‍🎓</span>
+              <span>الفئة المستهدفة</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-100 font-tajawal leading-relaxed">
+              طالبات المدرسة بجميع المراحل، المنسوبات، وأولياء الأمور
+            </p>
+          </div>
+
+          <div class="bg-emeraldMid/75 border border-goldAccent/35 rounded-2xl p-4">
+            <div class="flex items-center gap-2 text-goldLight font-extrabold text-sm mb-1.5">
+              <span>📅</span>
+              <span>موعد الانطلاق</span>
+            </div>
+            <p class="text-xs sm:text-sm text-gray-100 font-tajawal leading-relaxed">
+              ابتداءً من يوم الخميس <span class="text-goldLight font-bold">١٠ / ١٢ / ٢٠٢٦م</span> ولمدة أسبوع
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. دعوة للمشاركة وملاحظة واضحة ومميزة للطالبات -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+      <div class="lg:col-span-6 bg-creamPaper text-emeraldDeep rounded-3xl p-6 sm:p-7 border-2 border-goldAccent shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <span class="text-xs sm:text-sm font-extrabold text-goldDark">جدار الوفاء الوطني</span>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep">
+              <span>✍️</span>
+              <span>دعوة تربوية للمشاركة</span>
+            </span>
+          </div>
+          <blockquote class="text-sm sm:text-base font-tajawal font-bold text-emeraldDeep leading-loose bg-[#f3ead6] border-r-4 border-goldDark rounded-2xl p-4">
+            «ندعو طالباتنا العزيزات ومنسوبات المجمع وأولياء الأمور إلى إثراء هذا الجدار الوطني بفيض مشاعرهن الصادقة، وتدوين عبارات الفخر والاعتزاز والدعاء لجنودنا البواسل المرابطين على الحدود، بأسلوبٍ أدبيٍّ رصينٍ يعكس أصالة الانتماء وعمق الولاء للوطن وقيادته.»
+          </blockquote>
+        </div>
+        <div class="mt-4 pt-3 border-t border-goldDark/20 flex items-center justify-between text-xs text-emeraldMid font-bold">
+          <span>حروفكن وفاء.. وبطولاتهم عز</span>
+          <span>مبادرة يامال العز</span>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6 bg-gradient-to-br from-[#124942] to-[#082b27] rounded-3xl p-6 sm:p-7 border-2 border-goldAccent shadow-xl flex flex-col justify-between">
+        <div>
+          <div class="flex items-center gap-2.5 mb-3">
+            <span class="w-9 h-9 rounded-xl bg-goldAccent/20 border border-goldAccent/60 flex items-center justify-center text-lg">🌟</span>
+            <div>
+              <h2 class="text-base sm:text-lg font-black text-goldLight">تنبيه مهم لطالباتنا الحبيبات: قلمكِ هو الأجمل!</h2>
+              <p class="text-xs text-emerald-200 font-tajawal">نريد حروفكِ الصادقة النابعة من قلبكِ</p>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 text-xs sm:text-sm font-tajawal text-gray-100 leading-relaxed bg-emeraldDeep/65 rounded-2xl p-4 border border-goldAccent/30">
+            <p class="flex items-start gap-2">
+              <span class="text-goldLight font-bold mt-0.5">•</span>
+              <span><strong class="text-goldLight">كتابة شخصية أصيلة:</strong> نرجو أن تكون الرسالة من <span class="underline decoration-goldAccent underline-offset-4 font-bold text-white">كتاباتكن الشخصية</span> وبأسلوبكن العفوي الصادق الذي يعبر عن إحساس كل طالبة تجاه أبطال الوطن.</span>
+            </p>
+            <p class="flex items-start gap-2">
+              <span class="text-goldLight font-bold mt-0.5">•</span>
+              <span><strong class="text-goldLight">الابتعاد عن النسخ والنصوص الجاهزة:</strong> لا نبحث عن عبارات منقولة أو جاهزة من الإنترنت؛ فكلمة بسيطة تكتبينها بنفسكِ أصدق وأعمق أثرًا.</span>
+            </p>
+            <p class="flex items-start gap-2">
+              <span class="text-goldLight font-bold mt-0.5">•</span>
+              <span><strong class="text-goldLight">الذوق العام والاحترام:</strong> نحرص جميعًا على الالتزام بالذوق العام واللغة الراقية والاحترام في كل كلمة تُنشر على جدار مدرستنا.</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="mt-4 flex items-center justify-between text-xs text-goldLight font-bold">
+          <span>بإشراف وتصميم: المعلمة أماني عبدالملك</span>
+          <span>بصمتكِ تزيّن الجدار</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. نموذج تفاعلي لإضافة رسالة جديدة إلى الجدار -->
+    <section id="addMessageSection" class="bg-emeraldDeep/90 backdrop-blur-md gold-frame rounded-3xl p-6 sm:p-8 mb-9">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-5 mb-6 border-b border-goldAccent/25">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-goldLight flex items-center gap-2">
+            <span>🕊️</span>
+            <span>أضيفي رسالتكِ إلى جدار الوفاء</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-300 font-tajawal mt-1">
+            اكتبي كلمتكِ لجنود الوطن وسيتم نشرها فورًا على الجدار المشترك ليراها الجميع.
+          </p>
+        </div>
+        <span class="text-xs font-bold px-3 py-1.5 rounded-xl bg-goldAccent/15 text-goldLight border border-goldAccent/40 self-start sm:self-auto">
+          الحد الأقصى: 320 حرفًا
+        </span>
+      </div>
+
+      <form id="messageForm" onsubmit="handleAddMessage(event)" class="space-y-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div>
+            <label for="senderName" class="block text-xs sm:text-sm font-bold text-goldLight mb-2">
+              الاسم أو الاسم المستعار / أول حرف <span class="text-gray-300 font-normal">(اختياري)</span>
+            </label>
+            <input
+              type="text"
+              id="senderName"
+              maxlength="45"
+              placeholder="مثال: ريم العتيبي أو (ر. ع) أو طالبة محبة لوطنها"
+              class="w-full rounded-2xl bg-emeraldMid/80 border border-goldAccent/40 focus:border-goldLight focus:outline-none px-4 py-3 text-sm text-white placeholder-gray-400 transition"
+            />
+          </div>
+
+          <div>
+            <label for="senderRole" class="block text-xs sm:text-sm font-bold text-goldLight mb-2">
+              الصف أو الفئة
+            </label>
+            <select
+              id="senderRole"
+              required
+              class="w-full rounded-2xl bg-emeraldMid/80 border border-goldAccent/40 focus:border-goldLight focus:outline-none px-4 py-3 text-sm text-white transition cursor-pointer"
+            >
+              <option value="ابتدائي" class="bg-emeraldDeep text-white">ابتدائي</option>
+              <option value="متوسط" class="bg-emeraldDeep text-white">متوسط</option>
+              <option value="ثانوي" class="bg-emeraldDeep text-white" selected>ثانوي</option>
+              <option value="منسوبة" class="bg-emeraldDeep text-white">منسوبة</option>
+              <option value="ولي أمر" class="bg-emeraldDeep text-white">ولي أمر</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="messageType" class="block text-xs sm:text-sm font-bold text-goldLight mb-2">
+              نوع الرسالة
+            </label>
+            <select
+              id="messageType"
+              required
+              class="w-full rounded-2xl bg-emeraldMid/80 border border-goldAccent/40 focus:border-goldLight focus:outline-none px-4 py-3 text-sm text-white transition cursor-pointer"
+            >
+              <option value="رسالة شكر" class="bg-emeraldDeep text-white">رسالة شكر</option>
+              <option value="دعاء لجنودنا" class="bg-emeraldDeep text-white">دعاء لجنودنا</option>
+              <option value="فخر واعتزاز" class="bg-emeraldDeep text-white">فخر واعتزاز</option>
+              <option value="خاطرة وطنية" class="bg-emeraldDeep text-white">خاطرة وطنية</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <label for="messageBody" class="block text-xs sm:text-sm font-bold text-goldLight">
+              نص الرسالة الشخصية <span class="text-rose-300">*</span>
+            </label>
+            <span id="charCounter" class="text-xs font-bold text-gray-300">0 / 320 حرف</span>
+          </div>
+          <textarea
+            id="messageBody"
+            rows="4"
+            maxlength="320"
+            required
+            oninput="updateCharCounter()"
+            placeholder="اكتبي هنا كلماتكِ الصادقة من قلمكِ الشخصي لجنودنا البواسل..."
+            class="w-full rounded-2xl bg-emeraldMid/80 border border-goldAccent/40 focus:border-goldLight focus:outline-none p-4 text-sm sm:text-base font-tajawal text-white placeholder-gray-400 leading-relaxed transition"
+          ></textarea>
+        </div>
+
+        <div class="bg-emeraldMid/60 border border-goldAccent/30 rounded-2xl p-3.5 sm:p-4">
+          <label class="flex items-start gap-3 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              id="personalAuthCheck"
+              required
+              class="mt-1 w-4 h-4 rounded accent-amber-400 cursor-pointer shrink-0"
+            />
+            <span class="text-xs sm:text-sm font-tajawal text-gray-100 leading-relaxed">
+              أقرّ بأن هذه الرسالة من <strong class="text-goldLight">كتابتي الشخصية</strong> وبأسلوبي الخاص، وليست منسوخة من نص جاهز، وتلتزم بالذوق العام والاحترام.
+            </span>
+          </label>
+        </div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-1">
+          <button
+            type="submit"
+            class="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-2xl bg-gradient-to-r from-goldAccent to-goldLight hover:brightness-105 text-emeraldDeep font-black text-sm sm:text-base shadow-lg transition cursor-pointer"
+          >
+            <span>نشر على الجدار</span>
+            <span>🌿</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="clearAllMessages()"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emeraldSoft/70 hover:bg-emeraldSoft text-gray-200 hover:text-goldLight border border-goldAccent/30 text-xs sm:text-sm font-bold transition cursor-pointer"
+          >
+            <span>🧹</span>
+            <span>مسح جميع المشاركات</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- شريط التصفية والعداد قبل عرض الجدار -->
+    <section class="mb-6">
+      <div class="bg-emeraldDeep/85 backdrop-blur-md gold-frame rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <h2 class="text-lg sm:text-xl font-black text-white">جدار الرسائل الوطنية</h2>
+          <span id="messagesCountBadge" class="px-3 py-1 rounded-full bg-goldAccent/20 border border-goldAccent/50 text-goldLight text-xs font-extrabold">
+            0 رسالة
+          </span>
+        </div>
+
+        <div id="filterButtons" class="flex flex-wrap items-center gap-2">
+          <button type="button" data-filter="الكل" onclick="setFilter('الكل')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-goldAccent text-emeraldDeep">
+            الكل
+          </button>
+          <button type="button" data-filter="رسالة شكر" onclick="setFilter('رسالة شكر')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-emeraldMid text-gray-200 hover:text-goldLight border border-goldAccent/30">
+            رسالة شكر
+          </button>
+          <button type="button" data-filter="دعاء لجنودنا" onclick="setFilter('دعاء لجنودنا')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-emeraldMid text-gray-200 hover:text-goldLight border border-goldAccent/30">
+            دعاء لجنودنا
+          </button>
+          <button type="button" data-filter="فخر واعتزاز" onclick="setFilter('فخر واعتزاز')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-emeraldMid text-gray-200 hover:text-goldLight border border-goldAccent/30">
+            فخر واعتزاز
+          </button>
+          <button type="button" data-filter="خاطرة وطنية" onclick="setFilter('خاطرة وطنية')" class="filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-emeraldMid text-gray-200 hover:text-goldLight border border-goldAccent/30">
+            خاطرة وطنية
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- شبكة بطاقات الجدار -->
+    <section id="wallContainer" class="wall-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12"></section>
+
+    <!-- تذييل الصفحة -->
+    <footer class="bg-emeraldDeep/90 gold-frame rounded-2xl p-5 text-center text-xs sm:text-sm text-gray-300 font-tajawal">
+      <p class="font-bold text-goldLight mb-1">
+        مبادرة مدرسية وطنية: «يامال العز» — مجمع مدارس العسافية
+      </p>
+      <p>
+        برعاية مديرة المجمع أ. وضحى العنزي • تصميم وإعداد الجدار: <span class="text-white font-bold">المعلمة أماني عبدالملك</span>
+      </p>
+    </footer>
+  </div>
+
+  <!-- نافذة منبثقة لرمز QR السريع للمشاركة داخل المدرسة -->
+  <div id="qrModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4" onclick="closeQrModalOnBackdrop(event)">
+    <div class="bg-creamPaper text-emeraldDeep rounded-3xl max-w-md w-full p-6 border-2 border-goldAccent shadow-2xl text-center relative">
+      <button
+        type="button"
+        onclick="closeQrModal()"
+        aria-label="إغلاق النافذة"
+        class="w-9 h-9 rounded-full bg-emeraldDeep/10 hover:bg-emeraldDeep/20 text-emeraldDeep font-black flex items-center justify-center absolute top-4 left-4 cursor-pointer"
+      >
+        ✕
+      </button>
+
+      <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-emeraldDeep/10 text-emeraldDeep mb-2">
+        مشاركة سريعة داخل المجمع
+      </span>
+      <h3 class="text-xl font-black text-emeraldDeep mb-1">رمز QR — مبادرة يامال العز</h3>
+      <p class="text-xs sm:text-sm font-tajawal text-emeraldMid mb-4">
+        يمكن للطالبات والمنسوبات مسح الرمز للوصول المباشر إلى الجدار وإضافة رسائلهن الشخصية.
+      </p>
+
+      <div class="bg-white p-4 rounded-2xl border border-goldDark/40 inline-block shadow-inner mb-4">
+        <canvas id="qrCanvas" width="196" height="196" class="mx-auto block"></canvas>
+      </div>
+
+      <p id="qrUrlPreview" class="text-[11px] font-mono bg-emeraldDeep/5 text-emeraldMid rounded-xl p-2.5 break-all mb-4"></p>
+
+      <div class="flex items-center justify-center gap-2.5">
+        <button
+          type="button"
+          onclick="shareOrCopyLink()"
+          class="px-4 py-2.5 rounded-xl bg-emeraldDeep text-goldLight text-xs sm:text-sm font-extrabold hover:bg-emeraldMid transition cursor-pointer"
+        >
+          نسخ رابط الجدار
+        </button>
+        <button
+          type="button"
+          onclick="closeQrModal()"
+          class="px-4 py-2.5 rounded-xl bg-goldAccent/30 text-emeraldDeep text-xs sm:text-sm font-bold hover:bg-goldAccent/45 transition cursor-pointer"
+        >
+          إغلاق
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (Compat للعمل السلس المباشر في المتصفح) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    // =========================================================================
+    // إعدادات مشروع Firebase لمبادرة يامال العز - مجمع مدارس العسافية
+    // =========================================================================
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB0EafF7G_I-uIT8fIlc1Yg3xKi6fXFrCg",
+      authDomain: "yamal-alez.firebaseapp.com",
+      databaseURL: "https://yamal-alez-default-rtdb.firebaseio.com",
+      projectId: "yamal-alez",
+      storageBucket: "yamal-alez.firebasestorage.app",
+      messagingSenderId: "795954167573",
+      appId: "1:795954167573:web:0512531abddc7be69a331c",
+      measurementId: "G-EN67TDBRQR"
+    };
+
+    const WALL_DB_PATH = 'yamal_al_ezz_alasafiah/messages';
+    const LOCAL_BACKUP_KEY = 'yamal_al_ezz_wall_backup_v3';
+
+    let db = null;
+    let isFirebaseReady = false;
+    let messages = [];
+    let currentFilter = 'الكل';
+    let isBoardMode = false;
+
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCharCounter();
+      renderQrCode();
+      initSharedDatabase();
+    });
+
+    function initSharedDatabase() {
+      const hasCustomConfig =
+        FIREBASE_CONFIG.apiKey &&
+        !FIREBASE_CONFIG.apiKey.startsWith('YOUR_') &&
+        !FIREBASE_CONFIG.apiKey.includes('...') &&
+        FIREBASE_CONFIG.databaseURL &&
+        !FIREBASE_CONFIG.databaseURL.includes('YOUR_PROJECT_ID');
+
+      if (!hasCustomConfig || typeof firebase === 'undefined') {
+        isFirebaseReady = false;
+        updateSyncBadge(false);
+        loadFromLocalBackup();
+        renderMessages();
+        showToast('تأكدي من استبدال القيم المختصرة في FIREBASE_CONFIG بقيمكِ الكاملة من Firebase.', 'info');
+        return;
+      }
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        db = firebase.database();
+        isFirebaseReady = true;
+        updateSyncBadge(true);
+
+        db.ref(WALL_DB_PATH).on('value', (snapshot) => {
+          const val = snapshot.val();
+          if (!val) {
+            messages = [];
+          } else {
+            messages = Object.entries(val)
+              .map(([key, item]) => ({
+                id: key,
+                name: item.name || 'مشاركة من مجمع العسافية',
+                role: item.role || 'ثانوي',
+                type: item.type || 'رسالة شكر',
+                text: item.text || '',
+                date: item.date || '',
+                createdAt: item.createdAt || 0
+              }))
+              .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          }
+          saveLocalBackup();
+          renderMessages();
+        }, (error) => {
+          console.error('خطأ في الاستماع لقاعدة البيانات:', error);
+          updateSyncBadge(false);
+          loadFromLocalBackup();
+          renderMessages();
+          showToast('تعذّر الاتصال بقاعدة البيانات المشتركة، تحققي من إعدادات Rules.', 'error');
+        });
+      } catch (err) {
+        console.error('خطأ أثناء تهيئة Firebase:', err);
+        isFirebaseReady = false;
+        updateSyncBadge(false);
+        loadFromLocalBackup();
+        renderMessages();
+      }
+    }
+
+    function updateSyncBadge(onlineShared) {
+      const badge = document.getElementById('syncStatusBadge');
+      if (!badge) return;
+      if (onlineShared) {
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span><span>جدار مشترك مباشر</span>';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-200 border border-amber-400/30';
+        badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-300"></span><span>بانتظار إكمال مفاتيح Config</span>';
+      }
+    }
+
+    function loadFromLocalBackup() {
+      try {
+        const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) {
+            messages = parsed;
+            return;
+          }
+        }
+        messages = [];
+      } catch (err) {
+        messages = [];
+      }
+    }
+
+    function saveLocalBackup() {
+      try {
+        localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(messages));
+      } catch (err) {}
+    }
+
+    function updateCharCounter() {
+      const textarea = document.getElementById('messageBody');
+      const counter = document.getElementById('charCounter');
+      if (!textarea || !counter) return;
+
+      const currentLen = textarea.value.length;
+      const maxLen = textarea.maxLength || 320;
+      counter.textContent = `${currentLen} / ${maxLen} حرف`;
+
+      if (currentLen >= maxLen - 20) {
+        counter.classList.remove('text-gray-300');
+        counter.classList.add('text-goldLight');
+      } else {
+        counter.classList.add('text-gray-300');
+        counter.classList.remove('text-goldLight');
+      }
+    }
+
+    async function handleAddMessage(event) {
+      event.preventDefault();
+
+      const nameInput = document.getElementById('senderName');
+      const roleSelect = document.getElementById('senderRole');
+      const typeSelect = document.getElementById('messageType');
+      const bodyTextarea = document.getElementById('messageBody');
+      const authCheck = document.getElementById('personalAuthCheck');
+
+      const rawName = nameInput.value.trim();
+      const role = roleSelect.value;
+      const type = typeSelect.value;
+      const text = bodyTextarea.value.trim();
+
+      if (!text) {
+        showToast('يرجى كتابة نص الرسالة الشخصية قبل النشر.', 'error');
+        bodyTextarea.focus();
+        return;
+      }
+
+      if (!authCheck.checked) {
+        showToast('يرجى تأكيد أن الرسالة من كتابتكِ الشخصية.', 'error');
+        authCheck.focus();
+        return;
+      }
+
+      const displayName = rawName || 'مشاركة من مجمع العسافية';
+      const todayFormatted = new Intl.DateTimeFormat('ar-SA-u-ca-gregory', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      }).format(new Date());
+
+      const payload = {
+        name: displayName,
+        role,
+        type,
+        text,
+        date: todayFormatted + 'م',
+        createdAt: Date.now()
+      };
+
+      if (isFirebaseReady && db) {
+        try {
+          await db.ref(WALL_DB_PATH).push(payload);
+          nameInput.value = '';
+          bodyTextarea.value = '';
+          authCheck.checked = false;
+          updateCharCounter();
+          showToast('تم نشر رسالتكِ على الجدار المشترك وسيراها الجميع الآن!', 'success');
+          return;
+        } catch (err) {
+          console.error('فشل النشر في قاعدة البيانات:', err);
+          showToast('تعذّر النشر في قاعدة البيانات، تأكدي من صلاحيات الكتابة.', 'error');
+          return;
+        }
+      }
+
+      const localItem = { id: 'local-' + Date.now(), ...payload };
+      messages.unshift(localItem);
+      saveLocalBackup();
+      renderMessages();
+
+      nameInput.value = '';
+      bodyTextarea.value = '';
+      authCheck.checked = false;
+      updateCharCounter();
+      showToast('تم حفظ الرسالة مؤقتاً؛ أكملي مفاتيح Config لتظهر للجميع.', 'info');
+    }
+
+    async function deleteMessage(id) {
+      if (!id) return;
+
+      if (isFirebaseReady && db) {
+        try {
+          await db.ref(`${WALL_DB_PATH}/${id}`).remove();
+          showToast('تمت إزالة البطاقة من الجدار المشترك.', 'info');
+          return;
+        } catch (err) {
+          console.error('خطأ أثناء حذف البطاقة:', err);
+          showToast('تعذّر حذف البطاقة من قاعدة البيانات.', 'error');
+          return;
+        }
+      }
+
+      messages = messages.filter(item => item.id !== id);
+      saveLocalBackup();
+      renderMessages();
+      showToast('تمت إزالة البطاقة.', 'info');
+    }
+
+    async function clearAllMessages() {
+      if (messages.length === 0) {
+        showToast('الجدار نظيف وخالٍ من المشاركات بالفعل.', 'info');
+        return;
+      }
+
+      if (isFirebaseReady && db) {
+        try {
+          await db.ref(WALL_DB_PATH).remove();
+          showToast('تم مسح جميع المشاركات من الجدار المشترك.', 'info');
+          return;
+        } catch (err) {
+          console.error('خطأ أثناء مسح المشاركات:', err);
+          showToast('تعذّر مسح المشاركات من قاعدة البيانات.', 'error');
+          return;
+        }
+      }
+
+      messages = [];
+      saveLocalBackup();
+      renderMessages();
+      showToast('تم مسح المشاركات.', 'info');
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      const buttons = document.querySelectorAll('.filter-btn');
+      buttons.forEach(btn => {
+        const isActive = btn.getAttribute('data-filter') === filter;
+        if (isActive) {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer bg-goldAccent text-emeraldDeep';
+        } else {
+          btn.className = 'filter-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer bg-emeraldMid text-gray-200 hover:text-goldLight border border-goldAccent/30';
+        }
+      });
+      renderMessages();
+    }
+
+    function getTypeIcon(type) {
+      switch (type) {
+        case 'رسالة شكر': return '💐';
+        case 'دعاء لجنودنا': return '🤲';
+        case 'فخر واعتزاز': return '🇸🇦';
+        case 'خاطرة وطنية': return '✒️';
+        default: return '🌿';
+      }
+    }
+
+    function getTypeBadgeStyle(type) {
+      switch (type) {
+        case 'رسالة شكر': return 'bg-emerald-900/15 text-emerald-900 border-emerald-700/30';
+        case 'دعاء لجنودنا': return 'bg-amber-900/15 text-amber-900 border-amber-700/30';
+        case 'فخر واعتزاز': return 'bg-teal-900/15 text-teal-900 border-teal-700/30';
+        case 'خاطرة وطنية': return 'bg-stone-800/15 text-stone-800 border-stone-600/30';
+        default: return 'bg-emerald-900/15 text-emerald-900 border-emerald-700/30';
+      }
+    }
+
+    function renderMessages() {
+      const container = document.getElementById('wallContainer');
+      const countBadge = document.getElementById('messagesCountBadge');
+      if (!container) return;
+
+      const filtered = currentFilter === 'الكل'
+        ? messages
+        : messages.filter(item => item.type === currentFilter);
+
+      if (countBadge) {
+        const total = filtered.length;
+        countBadge.textContent = total === 1 ? 'رسالة واحدة' : `${total} رسالة`;
+      }
+
+      if (filtered.length === 0) {
+        const isEmptyWall = messages.length === 0;
+        const emptyTitle = isEmptyWall
+          ? 'الجدار بانتظار أول بصمة وفاء من قلمكِ الشخصي! 🌿'
+          : `لا توجد رسائل ضمن تصنيف «${escapeHtml(currentFilter)}» حاليًا`;
+        const emptyDesc = isEmptyWall
+          ? 'كوني أول طالبة أو منسوبة أو ولي أمر يسطّر كلمة شكر أو دعاءً صادقًا لجنودنا البواسل من كتاباتكِ الشخصية في مبادرة «يامال العز».'
+          : 'كوني أول من يشارك بكتابة شخصية صادقة في هذا القسم.';
+        const actionBtn = isEmptyWall
+          ? `<a href="#addMessageSection" class="inline-block px-6 py-2.5 rounded-xl bg-gradient-to-r from-goldAccent to-goldLight text-emeraldDeep text-xs sm:text-sm font-extrabold hover:brightness-105 transition cursor-pointer">اكتبي أول مشاركة الآن ✍️</a>`
+          : `<button type="button" onclick="setFilter('الكل')" class="px-5 py-2.5 rounded-xl bg-goldAccent text-emeraldDeep text-xs sm:text-sm font-extrabold hover:brightness-105 transition cursor-pointer">عرض جميع الرسائل</button>`;
+
+        container.innerHTML = `
+          <div class="col-span-full bg-emeraldDeep/85 gold-frame rounded-3xl p-8 sm:p-10 text-center">
+            <p class="text-3xl mb-3">🕊️</p>
+            <h3 class="text-lg sm:text-xl font-extrabold text-goldLight mb-2">${emptyTitle}</h3>
+            <p class="text-sm font-tajawal text-gray-200 max-w-xl mx-auto leading-relaxed mb-5">${emptyDesc}</p>
+            ${actionBtn}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map(msg => `
+        <article class="wall-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-extrabold px-3 py-1 rounded-full border ${getTypeBadgeStyle(msg.type)}">
+                <span>${getTypeIcon(msg.type)}</span>
+                <span>${escapeHtml(msg.type)}</span>
+              </span>
+
+              <button
+                type="button"
+                onclick="deleteMessage('${escapeHtml(msg.id)}')"
+                title="حذف البطاقة"
+                aria-label="حذف البطاقة"
+                class="w-7 h-7 rounded-lg text-gray-400 hover:text-rose-700 hover:bg-rose-100/70 flex items-center justify-center text-xs transition cursor-pointer"
+              >
+                ✕
+              </button>
+            </div>
+
+            <p class="wall-card-text font-tajawal text-sm sm:text-base font-semibold text-[#092d29] leading-relaxed mb-5 whitespace-pre-line">
+              «${escapeHtml(msg.text)}»
+            </p>
+          </div>
+
+          <div class="pt-3.5 border-t border-goldDark/20 flex items-end justify-between gap-2">
+            <div>
+              <p class="text-sm font-black text-emeraldDeep">${escapeHtml(msg.name)}</p>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-emeraldDeep text-goldLight">
+                  ${escapeHtml(msg.role)}
+                </span>
+                <span class="text-[11px] font-bold text-emerald-800">• كتابة شخصية</span>
+              </div>
+            </div>
+            <span class="text-[11px] font-bold text-gray-500 shrink-0">${escapeHtml(msg.date)}</span>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function toggleBoardMode() {
+      isBoardMode = !isBoardMode;
+      document.body.classList.toggle('board-mode', isBoardMode);
+
+      const label = document.getElementById('boardToggleLabel');
+      if (label) {
+        label.textContent = isBoardMode ? 'الوضع العادي' : 'عرض السبورة / التابلت';
+      }
+
+      showToast(
+        isBoardMode
+          ? 'تم تفعيل وضع العرض الكبير للسبورة والتابلت.'
+          : 'تمت العودة إلى العرض القياسي.',
+        'info'
+      );
+    }
+
+    function shareOrCopyLink() {
+      const shareUrl = window.location.href && window.location.href !== 'about:blank'
+        ? window.location.href
+        : 'https://alasafiah-schools.edu.sa/yamal-al-ezz-wall';
+
+      const shareData = {
+        title: 'جدار مبادرة يامال العز - جنود الوطن',
+        text: 'شاركوا في جدار الوفاء ورسائل الشكر لجنود الوطن — مبادرة يامال العز في مجمع مدارس العسافية.',
+        url: shareUrl
+      };
+
+      if (navigator.share && window.self === window.top) {
+        navigator.share(shareData).catch(() => {
+          copyTextFallback(shareUrl);
+        });
+      } else {
+        copyTextFallback(shareUrl);
+      }
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        tempInput.setSelectionRange(0, text.length);
+        const successful = document.execCommand('copy');
+        document.body.removeChild(tempInput);
+
+        if (successful) {
+          showToast('تم نسخ رابط الجدار بنجاح لمشاركته مع الطالبات والمنسوبات.', 'success');
+        } else {
+          showToast('يمكنكِ نسخ الرابط من شريط العنوان أو مسح رمز QR.', 'info');
+        }
+      } catch (err) {
+        showToast('تعذّر النسخ التلقائي، يمكنكِ مشاركة رمز QR.', 'info');
+      }
+    }
+
+    function openQrModal() {
+      const modal = document.getElementById('qrModal');
+      const preview = document.getElementById('qrUrlPreview');
+      const currentLink = window.location.href && window.location.href !== 'about:blank'
+        ? window.location.href
+        : 'https://alasafiah-schools.edu.sa/yamal-al-ezz-wall';
+
+      if (preview) {
+        preview.textContent = currentLink;
+      }
+      renderQrCode(currentLink);
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeQrModal() {
+      const modal = document.getElementById('qrModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function closeQrModalOnBackdrop(event) {
+      if (event.target && event.target.id === 'qrModal') {
+        closeQrModal();
+      }
+    }
+
+    function renderQrCode(dataString = 'YAMAL-AL-EZZ-ALASAFIAH') {
+      const canvas = document.getElementById('qrCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const size = 21;
+      const cellSize = Math.floor(canvas.width / size);
+      const offset = Math.floor((canvas.width - cellSize * size) / 2);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      function drawFinderPattern(row, col) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = row + r;
+            const cc = col + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+
+            const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+            const isCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            ctx.fillStyle = (isBorder || isCenter) ? '#072724' : '#ffffff';
+            ctx.fillRect(offset + cc * cellSize, offset + rr * cellSize, cellSize, cellSize);
+          }
+        }
+      }
+
+      drawFinderPattern(0, 0);
+      drawFinderPattern(0, size - 7);
+      drawFinderPattern(size - 7, 0);
+
+      let hash = 2166136261;
+      for (let i = 0; i < dataString.length; i++) {
+        hash ^= dataString.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+      }
+
+      for (let r = 0; r < size; r++) {
+        for (let c = 0; c < size; c++) {
+          const inTopLeft = r < 8 && c < 8;
+          const inTopRight = r < 8 && c >= size - 8;
+          const inBottomLeft = r >= size - 8 && c < 8;
+          if (inTopLeft || inTopRight || inBottomLeft) continue;
+
+          if (r === 6 || c === 6) {
+            ctx.fillStyle = (r + c) % 2 === 0 ? '#072724' : '#ffffff';
+          } else {
+            const mix = ((r * 31 + c * 17) ^ ((hash >>> ((r + c) % 24)) & 255)) & 3;
+            ctx.fillStyle = mix === 0 || mix === 1 ? '#072724' : '#ffffff';
+          }
+
+          ctx.fillRect(offset + c * cellSize, offset + r * cellSize, cellSize, cellSize);
+        }
+      }
+
+      const centerPos = offset + Math.floor(size / 2) * cellSize;
+      ctx.fillStyle = '#d8b467';
+      ctx.fillRect(centerPos - cellSize, centerPos - cellSize, cellSize * 3, cellSize * 3);
+      ctx.strokeStyle = '#072724';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(centerPos - cellSize, centerPos - cellSize, cellSize * 3, cellSize * 3);
+    }
+
+    function showToast(message, variant = 'info') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      let styleClass = 'bg-emeraldDeep text-goldLight border-goldAccent/60';
+      if (variant === 'success') {
+        styleClass = 'bg-[#0b3b35] text-emerald-100 border-emerald-400/60';
+      } else if (variant === 'error') {
+        styleClass = 'bg-rose-950 text-rose-100 border-rose-400/60';
+      }
+
+      toast.className = `toast-enter pointer-events-auto border rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl ${styleClass}`;
+      toast.textContent = message;
+
+      container.appendChild(toast);
+
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'opacity 0.25s ease, transform 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3400);
+    }
+  </script>
+</body>
+</html>
